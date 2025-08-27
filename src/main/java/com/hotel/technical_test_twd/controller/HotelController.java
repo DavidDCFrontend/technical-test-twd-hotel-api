@@ -7,6 +7,8 @@ import com.hotel.technical_test_twd.model.Hotel;
 import com.hotel.technical_test_twd.service.HotelService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,11 +30,9 @@ public class HotelController {
     }
 
     @GetMapping
-    public ResponseEntity<List<HotelResponse>> getAllHotels() {
-        List<Hotel> hotels = hotelService.getAllHotels();
-        List<HotelResponse> response = hotels.stream()
-                .map(HotelResponse::new)
-                .collect(Collectors.toList());
+    public ResponseEntity<Page<HotelResponse>> getAllHotels(Pageable pageable) {
+        Page<Hotel> hotels = hotelService.getAllHotels(pageable);
+        Page<HotelResponse> response = hotels.map(HotelResponse::new);
         return ResponseEntity.ok(response);
     }
 

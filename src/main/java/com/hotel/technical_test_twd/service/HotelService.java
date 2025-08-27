@@ -7,6 +7,8 @@ import com.hotel.technical_test_twd.model.Address;
 import com.hotel.technical_test_twd.model.Hotel;
 import com.hotel.technical_test_twd.repository.HotelRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,8 +26,8 @@ public class HotelService implements IHotelService {
     }
 
     @Override
-    public List<Hotel> getAllHotels() {
-        return hotelRepository.findAll();
+    public Page<Hotel> getAllHotels(Pageable pageable) {
+        return hotelRepository.findAll(pageable);
     }
 
     @Override
